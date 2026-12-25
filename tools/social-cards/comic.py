@@ -46,6 +46,11 @@ our own teaching block. Post it as a single image, not a document.
 moods: happy grin shock worried smug think sad wink.  poses: none wave point shrug hold cheer.
 props: up to 3 emoji drawn big in the scene (☕ 💻 📱 🎟️ 🐛 📋 ⏰ 🔥 ...).
 
+THOUGHT (Kristian, 25/12/2026: "short small thought posts ... can include images ... in that 2d
+cartoon style we used to make"). A spec with "kind": "thought" has exactly ONE "cartoon" slide and
+renders one 1080x1350 image (out/<key>/<key>.png): a cartoon with one funny line of ours on it, no
+page number. The line is the joke; the lesson is in the post. Post it as a single image.
+
 MIX IT UP (Kristian, 28/10/2026): "use ChatGPT to make these carousel images so they look good and
 like real cartoons, and then mix it up with the infographic types you can make yourself." A good
 carousel alternates: a cartoon cover, then list / stat / versus / myth slides we draw, with one or
@@ -267,11 +272,12 @@ def page(brand, s, n, total, fonts):
     th = THEME[brand]
     vars_ = ";".join(f"--{k}:{v}" for k, v in th.items())
     swipe = "<span>SWIPE &#8594;</span>" if n == 1 else ""
+    foot = "" if total == 1 else f'<div class="cnt"><span>{n} / {total}</span>{swipe}</div>'
     if s["type"] == "infographic":
         return (f'<!doctype html><html><head><meta charset="utf-8"><style>{fonts}:root{{{vars_}}}{CSS}</style></head>'
                 f'<body class="ig">{slide_body(brand, s)}</body></html>')
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{fonts}:root{{{vars_}}}{CSS}</style></head>'
-            f'<body class="{"toon" if s.get("scene") else ""}">{slide_body(brand, s)}<div class="cnt"><span>{n} / {total}</span>{swipe}</div></body></html>')
+            f'<body class="{"toon" if s.get("scene") else ""}">{slide_body(brand, s)}{foot}</body></html>')
 
 
 def validate(spec):
@@ -284,6 +290,9 @@ def validate(spec):
     if spec.get("kind") == "infographic":
         if len(sl) != 1 or sl[0].get("type") != "infographic":
             errs.append('an infographic spec has exactly one slide, of type "infographic"')
+    elif spec.get("kind") == "thought":
+        if len(sl) != 1 or sl[0].get("type") != "cartoon":
+            errs.append('a thought spec has exactly one slide, of type "cartoon"')
     else:
         if not 4 <= len(sl) <= 8:
             errs.append(f"{len(sl)} slides: a carousel has 4 to 8")
@@ -386,7 +395,7 @@ def render(spec_path, br):
         pg.pdf(path=pdf, width="1080px", height="1350px", print_background=True, page_ranges="1")
         writer.append(PdfReader(pdf))
         os.remove(pdf)
-    if spec.get("kind") == "infographic":
+    if spec.get("kind") in ("infographic", "thought"):
         import shutil
         shutil.copy(os.path.join(out, "slide-1.png"), os.path.join(out, f"{key}.png"))
     with open(os.path.join(out, f"{key}.pdf"), "wb") as fh:

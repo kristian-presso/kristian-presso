@@ -16,7 +16,7 @@ copy we did not approve. Every word on a slide is ours, set by comic.py in HTML.
 CACHED. An existing output is never redrawn: regenerating is where the money goes.
 
 Usage:
-  OPENAI_IMAGE_API_KEY=... draw.py <brand pe|co> "<scene>" <out.jpg> [--size 1024x1536]
+  OPENAI_IMAGE_API_KEY=... draw.py <brand pe|co|kp> "<scene>" <out.jpg> [--size 1024x1536]
   OPENAI_IMAGE_API_KEY=... draw.py --missing      # every spec's cartoon slides without art yet
 
 --missing is what the "Draw cartoon art" GitHub Action runs on every push of a spec: it draws
@@ -28,7 +28,9 @@ import glob, io
 import base64, json, mimetypes, os, sys, urllib.error, urllib.request, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL = os.environ.get("CARTOON_MODEL", "gpt-image-2")
+# gpt-image-2 drew every cartoon to 11/11/2026. OpenAI deprecated it on 10/11/2026 and names the 2.6
+# models as its replacement (developers.openai.com/api/docs/deprecations, read 25/12/2026).
+MODEL = os.environ.get("CARTOON_MODEL", "gpt-image-2.6-flare")
 QUALITY = os.environ.get("CARTOON_QUALITY", "medium")
 
 CAST = {
@@ -39,7 +41,23 @@ CAST = {
            "a friendly bright-blue smartphone character with a dark-navy outline, a face on its "
            "screen, a small white chevron logo low on the screen, thin arms with round hands and "
            "two short legs with oval feet"),
+    "kp": ("the pair of robots", "robots.png",
+           "an orange, easily flustered robot with a round antenna and big worried eyes, and a calm "
+           "silver-grey robot butler with a black bow tie. Both have thick dark outlines, bendy grey "
+           "arms and big round boots"),
 }
+
+# US dollars per million tokens, OpenAI's price list, read 25/12/2026: image in, text in, image out.
+PRICE = (8.0, 5.0, 30.0)
+
+
+def cost(usage):
+    """What one image cost, from the token counts the API returns, or None when it returns none."""
+    if not usage or usage.get("output_tokens") is None:
+        return None
+    d = usage.get("input_tokens_details") or {}
+    img, txt = d.get("image_tokens", 0), d.get("text_tokens", usage.get("input_tokens", 0))
+    return (img * PRICE[0] + txt * PRICE[1] + usage["output_tokens"] * PRICE[2]) / 1e6
 
 STYLE = (
     "A polished, funny 2D cartoon panel, like a great newspaper comic or a Pixar storyboard frame: "
@@ -98,7 +116,8 @@ def draw(brand, scene, out, size="1024x1536"):
         Image.open(io.BytesIO(raw)).convert("RGB").save(out, "JPEG", quality=86, optimize=True)
     else:
         open(out, "wb").write(raw)
-    return f"{os.path.getsize(out) // 1024}KB"
+    usd = cost(d.get("usage"))
+    return f"{os.path.getsize(out) // 1024}KB" + (f" ${usd:.3f}" if usd is not None else "")
 
 
 MAX_PER_RUN = int(os.environ.get("DRAW_MAX_PER_RUN", "60"))

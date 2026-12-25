@@ -1,6 +1,20 @@
 # Social cards
 
-## Editorial infographics (the only look from 01/11/2026)
+## Thought cartoons (from 25/12/2026, Kristian's profile)
+
+Kristian, 25/12/2026: post more, "more of a mix", short thought posts with emojis that "can include
+images ... in that 2d cartoon style we used to make". So the cartoon is back for short thoughts on
+his profile, beside plain-text thoughts and the Lime Ink card for longer posts.
+
+1. Write `specs/<key>.json` with `"kind": "thought"`, `"brand": "kp"` and one `cartoon` slide: a
+   `scene` (the brief for the picture, never shown) and a `caption` (one funny line, ours).
+2. Commit it to `social-assets`. The "Draw cartoon art" Action draws `art/<key>/1.jpg` in about a
+   minute. Its log shows the cost of each image.
+3. Pull, run `python3 comic.py specs/<key>.json`, and post `out/<key>/<key>.png` as a single image.
+
+The cast is two robots (`ref/robots.png`): the flustered orange one and the calm silver butler.
+
+## Editorial infographics (01/11/2026 to 10/12/2026)
 
 Kristian, 01/11/2026: "switch from cartoons into infographics and make super cool, nice
 infographics", with "The self-improving harness" as the bar. Every post on every channel is one
@@ -51,7 +65,7 @@ How the art is made:
 
 1. Push a spec to `social-assets`.
 2. The GitHub Action "Draw cartoon art" (`.github/workflows/draw-art.yml`) runs `draw.py --missing`.
-   It sends each scene to OpenAI's image model (`gpt-image-2`, medium quality), with the mascot
+   It sends each scene to OpenAI's image model (`gpt-image-2.6-flare`, medium quality), with the mascot
    sheet in `ref/` as a reference image so Corey and Phoney stay on model. Then it commits
    `art/<key>/<n>.jpg`.
 3. Pull, then run `comic.py`. A cartoon slide with no art stops the render.
