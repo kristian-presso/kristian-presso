@@ -1,0 +1,55 @@
+{
+ "chip": "Presso Network",
+ "eyebrow": "A check nobody reads",
+ "title": "We had a smoke alarm in a room nobody goes into.",
+ "title_rest": "Red for 24 days. Nobody saw it.",
+ "blocks": [
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": "Our site check ran every 15 minutes",
+     "sub": "red since 02/12, still looking for old addresses"
+    },
+    {
+     "title": "Nothing read its answer",
+     "sub": "a real outage would have looked like any other day",
+     "tone": "bad"
+    },
+    {
+     "title": "Now two failed checks open an urgent job",
+     "sub": "with an owner on it, by itself",
+     "tone": "good"
+    }
+   ]
+  },
+  {
+   "type": "numbers",
+   "items": [
+    {
+     "label": "Checks a day",
+     "value": "96"
+    },
+    {
+     "label": "Days red",
+     "value": "24",
+     "hl": true
+    },
+    {
+     "label": "People reading it",
+     "value": "0"
+    },
+    {
+     "label": "Fails to open a job",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "type": "rule",
+   "text": "A check is finished when its red light reaches someone."
+  }
+ ],
+ "source": "Our decision of 26/12/2026. Echoes a Fortune interview (26/12/2026): an approval click after the work is done is the weakest control.",
+ "key": "pe-2026-w53-3a-approval-click"
+}

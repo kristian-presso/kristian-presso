@@ -1,0 +1,37 @@
+{
+ "caption": "The AI had finished. Then someone clicked approve.",
+ "alt": "A proud orange robot holds up a signed paper in an office while a worried silver robot points at the clock, the work already done.",
+ "place": "office",
+ "items": [
+  {
+   "robot": "silver",
+   "x": 300,
+   "y": 1260,
+   "s": 1.1,
+   "mood": "worried",
+   "pose": "point"
+  },
+  {
+   "prop": "clock",
+   "x": 150,
+   "y": 1290,
+   "s": 1.0
+  },
+  {
+   "robot": "orange",
+   "x": 760,
+   "y": 1260,
+   "s": 1.15,
+   "mood": "proud",
+   "pose": "serve",
+   "holds": "paper"
+  },
+  {
+   "prop": "bin",
+   "x": 930,
+   "y": 1300,
+   "s": 0.9
+  }
+ ],
+ "key": "kp-2026-w53-1-approval-click-kp"
+}

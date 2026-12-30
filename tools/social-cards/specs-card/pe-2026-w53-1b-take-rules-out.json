@@ -1,0 +1,73 @@
+{
+ "chip": "Presso Network",
+ "eyebrow": "Our instructions audit",
+ "title": "Better AI didn't break our instructions. Our own notes did.",
+ "title_rest": "27 of 42 problems were notes disagreeing.",
+ "blocks": [
+  {
+   "type": "compare",
+   "left": {
+    "label": "What we expected",
+    "note": "old-model habits",
+    "items": [
+     {
+      "text": "Shouting in capitals"
+     },
+     {
+      "text": "Think step by step"
+     },
+     {
+      "text": "Double-check everything"
+     }
+    ]
+   },
+   "right": {
+    "label": "What we found",
+    "note": "our own notes",
+    "items": [
+     {
+      "text": "Two notes, two answers",
+      "tone": "bad"
+     },
+     {
+      "text": "Facts that went stale",
+      "tone": "bad"
+     },
+     {
+      "text": "Old wording: none",
+      "tone": "good"
+     }
+    ]
+   }
+  },
+  {
+   "type": "numbers",
+   "items": [
+    {
+     "label": "Problems found",
+     "value": "42"
+    },
+    {
+     "label": "Notes disagreeing or stale",
+     "value": "27",
+     "hl": true
+    },
+    {
+     "label": "Old-model wording",
+     "value": "0"
+    },
+    {
+     "label": "Claude Code prompt cut",
+     "value": "80%+"
+    }
+   ]
+  },
+  {
+   "type": "rule",
+   "text": "Give every rule one home.",
+   "rest": "Delete two before you add one."
+  }
+ ],
+ "source": "Our review, 25/12/2026. Anthropic cut over 80% of Claude Code's system prompt with no measurable loss (claude.dev, 08/12/2026).",
+ "key": "pe-2026-w53-1b-take-rules-out"
+}

@@ -1,0 +1,55 @@
+{
+ "chip": "Presso Network",
+ "eyebrow": "Our small test",
+ "title": "One agent and a fresh checker matched our agent team on simple jobs.",
+ "title_rest": "On risky jobs the old route was safer.",
+ "blocks": [
+  {
+   "type": "compare",
+   "left": {
+    "label": "Before",
+    "note": "split by job title",
+    "items": [
+     {
+      "text": "Planner"
+     },
+     {
+      "text": "Builder"
+     },
+     {
+      "text": "Tester"
+     },
+     {
+      "text": "Reviewer",
+      "sub": "each handoff loses detail",
+      "tone": "bad"
+     }
+    ]
+   },
+   "right": {
+    "label": "After",
+    "note": "split by what it needs to know",
+    "items": [
+     {
+      "text": "One agent with the full job"
+     },
+     {
+      "text": "A fresh checker who never saw the work",
+      "tone": "good"
+     },
+     {
+      "text": "Risky work keeps tests and review",
+      "sub": "sign-in, errors, money",
+      "tone": "ask"
+     }
+    ]
+   }
+  },
+  {
+   "type": "rule",
+   "text": "Split work by context, not by job title."
+  }
+ ],
+ "source": "Our rebuild of 5 finished jobs, 25/12/2026. A small test, not a benchmark.",
+ "key": "pe-2026-w53-2b-one-agent-checker"
+}

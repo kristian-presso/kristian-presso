@@ -108,3 +108,18 @@ Mature results: C-06 CONFIRMED (PE plain 19/11 lift 8.2, PE plain 21/11 lift 4.4
 | E-23 | Presso | A first-hand build story from the decisions log (test copy of every MCP) beats third-party news on Presso | hook: own decision | PE Tue 01/12 12:30 | running (explore) |
 | E-15 (cont.) | Kristian | Publishing test rotation | format x slot x type | KP 26/11 08:00 infographic, 27/11 12:30 plain, 28/11 17:30 infographic, 30/11 08:00 plain, 01/12 20:30 infographic (keys end -kp) | running until 10/01/2027 |
 Format x slot counts since 11/11 (additions this run): KP infographic 08:00 +1, 17:30 +1, 20:30 +1; KP plain 12:30 +1, 08:00 +1. PE plain 14:30 +1, 08:00 +1, 12:30 +1; PE infographic 14:30 +1. CO plain 17:30 +1, 20:30 +2; CO infographic 17:30 +1. Earlier counts approximate.
+
+## Run of 30/12/2026 (Wednesday, week 53)
+
+Note: entries for runs after 24/11/2026 were not appended to this file at the time; see the weekly learnings files for those weeks.
+| id | channel | hypothesis | change | posts | status |
+|---|---|---|---|---|---|
+| E-24 | Kristian | Cartoons (2 a week) hold the plain-text median on short thoughts | format: cartoon, tag cartoon | KP 01/01 17:30, 02/01 14:30 | running (explore) |
+| E-25 | Presso | Trending news told with our own story beside it beats evergreen on the page | hook: trend plus own story | PE 31/12 14:30, 01/01 08:00, 02/01 12:30 against 31/12 20:30, 01/01 12:30, 02/01 17:30 | running |
+| coreys-diary | Corey | A first-person true story with a card reaches a 30 median impressions | format: card, first person | CO 02/01 10:00, 05/01 10:00 | running, review 13/01/2027 |
+learning: take-rules-out-of-your-agent, Presso page, 31/12/2026
+learning: one-agent-and-a-fresh-checker, Presso page, 01/01/2027
+learning: a-check-needs-a-reader, Presso page, 02/01/2027
+learning: check-who-pays-the-fee, Presso page, 02/01/2027
+learning: a-test-that-has-never-failed, Corey page, 05/01/2027
+thought: Kristian posts of 01/01, 02/01 and 04/01 use public sources only (Fortune, Visa, EY, Anthropic).

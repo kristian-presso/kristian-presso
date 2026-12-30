@@ -1,0 +1,51 @@
+{
+ "chip": "Presso Network",
+ "eyebrow": "What Visa found",
+ "title": "1.2 million cards belong to people spending big on AI tools.",
+ "title_rest": "They are under 2% of AI users.",
+ "blocks": [
+  {
+   "type": "numbers",
+   "items": [
+    {
+     "label": "Share of AI-tool spend",
+     "value": "28%",
+     "hl": true
+    },
+    {
+     "label": "More spent on freelance platforms",
+     "value": "29x"
+    },
+    {
+     "label": "More spent on consulting and PR",
+     "value": "16x"
+    },
+    {
+     "label": "New cards a month since Feb",
+     "value": "100k+"
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "items": [
+    {
+     "label": "Share of AI users",
+     "value": 2
+    },
+    {
+     "label": "Share of AI-tool spend",
+     "value": 28,
+     "hl": true
+    }
+   ]
+  },
+  {
+   "type": "rule",
+   "text": "Visa can't say if they're profitable.",
+   "rest": "Spend is not the same as results."
+  }
+ ],
+ "source": "Visa AI Builders report, via Fortune, 24/12/2026. Visa says it cannot tell whether these are real businesses or sustainable.",
+ "key": "pe-2026-w53-1a-visa-builders"
+}

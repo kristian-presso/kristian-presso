@@ -1,0 +1,59 @@
+{
+ "chip": "Presso Network",
+ "eyebrow": "A claim we corrected",
+ "title": "We told organisers what they'd save. We forgot to ask who was paying.",
+ "title_rest": "A fresh agent caught it.",
+ "blocks": [
+  {
+   "type": "compare",
+   "left": {
+    "label": "Our line",
+    "note": "only true if the organiser pays",
+    "items": [
+     {
+      "text": "A saving on every ticket",
+      "tone": "bad"
+     },
+     {
+      "text": "Wrong person paying the fee",
+      "tone": "bad"
+     }
+    ]
+   },
+   "right": {
+    "label": "Reality",
+    "note": "Eventbrite UK default",
+    "items": [
+     {
+      "text": "6.95% + 59p a ticket"
+     },
+     {
+      "text": "The guest pays it by default",
+      "sub": "£25 ticket: £2.33 fee",
+      "tone": "good"
+     }
+    ]
+   }
+  },
+  {
+   "type": "numbers",
+   "items": [
+    {
+     "label": "Guest pays, £25 ticket",
+     "value": "£27.33"
+    },
+    {
+     "label": "Organiser keeps if absorbed",
+     "value": "£22.67",
+     "hl": true
+    }
+   ]
+  },
+  {
+   "type": "rule",
+   "text": "We now say less in fees, and who pays."
+  }
+ ],
+ "source": "Eventbrite fees page, read 28/12/2026. Worked on a £25 ticket.",
+ "key": "pe-2026-w53-3b-who-pays-fee"
+}

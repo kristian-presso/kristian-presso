@@ -1,0 +1,52 @@
+{
+ "chip": "Presso Network",
+ "eyebrow": "One shared gateway for agents",
+ "title": "One company put 6,500 people and their agents behind one MCP service.",
+ "title_rest": "Its own numbers, 90 days.",
+ "blocks": [
+  {
+   "type": "numbers",
+   "items": [
+    {
+     "label": "MCP requests",
+     "value": "14.2m",
+     "hl": true
+    },
+    {
+     "label": "Tool calls",
+     "value": "994k"
+    },
+    {
+     "label": "People behind it",
+     "value": "~6,500"
+    },
+    {
+     "label": "Gateways",
+     "value": "20+"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": "Duplicate connections to the same tools"
+    },
+    {
+     "title": "Personal access tokens on laptops"
+    },
+    {
+     "title": "Agents on uncontrolled platforms",
+     "sub": "the three problems the gateway was built to fix"
+    }
+   ]
+  },
+  {
+   "type": "rule",
+   "text": "Permission checks run in log-only mode today.",
+   "rest": "Enforcing one domain at a time."
+  }
+ ],
+ "source": "WEX, via AWS write-up of 28/12/2026 and The D*AI*LY Brief. Self-reported, 90 days to 01/12/2026.",
+ "key": "pe-2026-w53-2a-wex-gateway"
+}

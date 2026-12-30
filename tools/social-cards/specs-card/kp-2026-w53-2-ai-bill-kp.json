@@ -1,0 +1,31 @@
+{
+ "caption": "The AI bill is huge. The results are on a separate invoice.",
+ "alt": "Outdoors, an orange robot throws its hands up in despair next to a big heap of papers while a smug silver robot shrugs beside it.",
+ "place": "outdoors",
+ "items": [
+  {
+   "prop": "heap",
+   "x": 260,
+   "y": 1290,
+   "s": 1.2
+  },
+  {
+   "robot": "orange",
+   "x": 620,
+   "y": 1260,
+   "s": 1.15,
+   "mood": "panic",
+   "pose": "despair"
+  },
+  {
+   "robot": "silver",
+   "x": 900,
+   "y": 1270,
+   "s": 0.95,
+   "mood": "smug",
+   "pose": "shrug",
+   "flip": true
+  }
+ ],
+ "key": "kp-2026-w53-2-ai-bill-kp"
+}

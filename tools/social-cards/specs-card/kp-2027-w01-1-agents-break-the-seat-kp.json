@@ -1,0 +1,32 @@
+{
+ "chip": "Field notes",
+ "eyebrow": "EY's 2027 tech predictions",
+ "title": "Agents break the seat as the unit of software value.",
+ "title_rest": "Trust decides who takes the next step.",
+ "blocks": [
+  {
+   "type": "steps",
+   "items": [
+    {
+     "title": "Agents break the seat",
+     "sub": "buyers want fewer seats and push on price"
+    },
+    {
+     "title": "Application software is fair game",
+     "sub": "trusted records and permissions buy time, not immunity"
+    },
+    {
+     "title": "Customer ownership is up for grabs",
+     "sub": "who the customer deals with first is open again"
+    }
+   ]
+  },
+  {
+   "type": "rule",
+   "text": "Competition moves from who gives the best answer",
+   "rest": "to who is trusted and authorised to act next."
+  }
+ ],
+ "source": "EY, Top 10 predictions for technology companies in 2027, 14/12/2026.",
+ "key": "kp-2027-w01-1-agents-break-the-seat-kp"
+}
